@@ -111,6 +111,8 @@
     position: relative; aspect-ratio: 16 / 10; border-radius: 10px; overflow: hidden; background: #000;
   }
   .video-moldura video { width: 100%; height: 100%; object-fit: contain; display: block; background: #000; }
+  .video-moldura:not(.sem-video) { aspect-ratio: auto; }
+  .video-moldura:not(.sem-video) video { height: auto; max-height: 74vh; }
   .video-vazio {
     position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center;
     text-align: center; color: #EDEDED; padding: 24px; gap: 10px;
@@ -126,6 +128,18 @@
   .video-moldura.sem-video .video-vazio { display: flex; }
   .video-moldura.sem-video video { visibility: hidden; }
 
+  .fundo-ampliado { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.82); z-index: 40; }
+  body.ampliado { overflow: hidden; }
+  body.ampliado .fundo-ampliado { display: block; }
+  body.ampliado .painel { z-index: 50; }
+  body.ampliado .video-area {
+    position: fixed; z-index: 50; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: min(96vw, 1400px); max-height: 96vh; border-radius: 14px; box-shadow: 0 20px 60px rgba(0,0,0,.5);
+  }
+  body.ampliado .video-moldura:not(.sem-video) video { max-height: calc(96vh - 90px); }
+  .video-moldura:not(.sem-video) { cursor: zoom-in; }
+  body.ampliado .video-moldura:not(.sem-video) { cursor: zoom-out; }
+  #b-ampliar { background: var(--amarelo); color: var(--preto); }
   .controles { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .controles button {
     background: #2C2C2C; color: #fff; border: 0; border-radius: 8px; padding: 8px 12px; cursor: pointer;
@@ -235,6 +249,7 @@
   <p>Escolha uma tarefa na lista. O vídeo mostra o caminho no sistema, e os passos escritos ficam ao lado para você conferir.</p>
 </div>
 
+<div class="fundo-ampliado" id="fundo-ampliado"></div>
 <main id="tarefas" class="tarefas">
   <div class="lista" id="lista" aria-label="Tarefas"></div>
 
@@ -258,6 +273,7 @@
         <div class="controles" id="controles">
           <button type="button" id="b-play">Pausar</button>
           <button type="button" id="b-reiniciar">Recomeçar</button>
+          <button type="button" id="b-ampliar">⤢ Ampliar</button>
           <span class="espaco"></span>
           <span class="rotulo">Velocidade</span>
           <button type="button" data-vel="0.5" aria-pressed="false">0,5×</button>
@@ -403,11 +419,11 @@ const TAREFAS = [
       { texto: 'Receber o hóspede e dar as boas-vindas.' },
       { texto: 'Pedir um <b>documento com foto</b> e mandar foto da frente e do verso no grupo.',
         dica: 'Se aparecer um <b>sininho</b> na frente da reserva, não precisa pedir o documento.' },
-      { texto: 'Abrir a reserva e ver o <b>Saldo a Pagar</b>. Se houver saldo, cobrar (Pix ou cartão) e mandar foto do comprovante no grupo.',
+      { t: 0, texto: 'Abrir a reserva e ver o <b>Saldo a Pagar</b>. Se houver saldo, cobrar (Pix ou cartão) e mandar foto do comprovante no grupo.',
         dica: 'Booking, Airbnb e Expedia já estão pagas. Reserva pelo site ou contato direto: sempre cobrar no check-in.' },
       { texto: 'Passar a <b>senha do portão</b> e avisar o horário da recepção: 08h às 23h.' },
       { texto: 'Levar o hóspede até o quarto e mostrar áreas sociais, cozinha e banheiros.' },
-      { texto: 'Na reserva, clicar em <b>Efetuar Checkin</b>.' },
+      { t: 24.6, texto: 'Na reserva, clicar em <b>Efetuar Checkin</b>.' },
     ],
     avisos: [
       { tipo: 'venda', rotulo: 'Oferecer upgrade', texto: 'Mulher com reserva no <b>quarto misto</b>? Ofereça trocar para o <b>quarto feminino</b> por <b>R$ 15,00 a mais por dia</b>.' },
@@ -420,11 +436,11 @@ const TAREFAS = [
     resumo: 'Quem chega sem reserva: crie uma nova e o sistema mostra o preço do dia.',
     video: 'videos/manual/sem-reserva.mp4',
     passos: [
-      { texto: 'No <b>Calendário</b>, escolher a data e a cama ou quarto livre.' },
-      { texto: 'Em <b>Plano de Tarifa</b>, escolher <b>Não Reembolsável</b> e clicar em <b>Buscar</b>. Aparece o preço do dia.' },
-      { texto: 'Criar o novo hóspede com <b>nome e e-mail</b>.' },
-      { texto: 'Clicar em <b>Reservar</b>.' },
-      { texto: 'Cobrar a estadia (veja “Pagamento no balcão”) e depois clicar em <b>Efetuar Checkin</b>.' },
+      { t: 0, texto: 'No <b>Calendário</b>, clicar na cama livre no dia da entrada e escolher <b>Criar nova reserva</b>.' },
+      { t: 6.8, texto: 'Em <b>Plano de Tarifa</b>, escolher <b>Não Reembolsável</b> e clicar em <b>Buscar</b>. Aparece o preço do dia.' },
+      { t: 14.0, texto: 'Clicar em <b>Novo Cadastro</b>, preencher <b>nome, sobrenome e e-mail</b> e clicar em <b>Salvar</b>.' },
+      { t: 28.6, texto: 'Conferir o hóspede e o preço e clicar em <b>Reservar</b>.' },
+      { texto: 'Cobrar a estadia (veja “Pagamento no balcão”) e depois fazer o check-in.' },
     ],
     avisos: [],
   },
@@ -435,11 +451,11 @@ const TAREFAS = [
     resumo: 'As plataformas pagam o hostel todo dia 15 do mês seguinte. O lançamento precisa refletir isso.',
     video: 'videos/manual/pagamento-plataforma.mp4',
     passos: [
-      { texto: 'Abrir a reserva e clicar em <b>Pagamento</b>.' },
-      { texto: 'Em <b>Valor</b>, colocar o valor da reserva.' },
-      { texto: 'Em <b>Data</b>, colocar sempre o <b>dia 15 do mês seguinte</b>.' },
-      { texto: 'Em <b>Forma de pagamento</b>, escolher <b>Pagamento Booking</b> ou <b>Pagamento Expedia</b>, conforme a origem.' },
-      { texto: 'Clicar em <b>Salvar</b>.' },
+      { t: 0, texto: 'No calendário, abrir a reserva e clicar em <b>Pagamento</b>.' },
+      { t: 7.2, texto: 'Em <b>Valor</b>, colocar o valor da reserva.' },
+      { t: 13.4, texto: 'Em <b>Data de Pagamento</b>, colocar sempre o <b>dia 15 do mês seguinte</b>.' },
+      { t: 20.6, texto: 'Em <b>Forma de pagamento</b>, escolher <b>Pagamento Booking</b> ou <b>Pagamento Expedia</b>, conforme a origem.' },
+      { t: 27.8, texto: 'Clicar em <b>Salvar</b>.' },
     ],
     avisos: [
       { tipo: 'importante', texto: 'Preencher somente esses campos. Não mexer nos outros.' },
@@ -464,17 +480,6 @@ const TAREFAS = [
     ],
   },
   {
-    id: 'pag-alterar', grupo: 'Pagamentos',
-    titulo: 'Alterar um pagamento',
-    sub: 'Corrigir valor ou forma lançados errado',
-    resumo: 'Como corrigir um pagamento que já foi salvo.',
-    video: 'videos/manual/alterar-pagamento.mp4',
-    passos: [],
-    avisos: [
-      { tipo: 'dica', texto: 'Os passos desta tarefa vão entrar junto com o vídeo. Até lá, não apague pagamentos: chame o Cainan.' },
-    ],
-  },
-  {
     id: 'bebidas', grupo: 'Vendas',
     titulo: 'Lançar bebidas',
     sub: 'Consumo do bar',
@@ -495,7 +500,7 @@ const TAREFAS = [
     titulo: 'Lançar serviços',
     sub: 'Toalha, day-use, cadeado…',
     resumo: 'Serviços extras são lançados na ficha completa da reserva.',
-    video: 'videos/manual/servicos.mp4',
+    video: 'videos/manual/bebidas.mp4', // mesmo vídeo de bebidas
     passos: [
       { texto: 'Abrir a reserva e clicar em <b>Ver Reserva</b>.' },
       { texto: 'No menu de cima, clicar em <b>Serviço</b>.' },
@@ -513,7 +518,7 @@ const TAREFAS = [
     titulo: 'Fazer check-out',
     sub: 'Turno manhã · até as 11h',
     resumo: 'Todos os hóspedes devem descer até as 11h para fazer o check-out.',
-    video: 'videos/manual/checkout.mp4',
+    video: null, // sem vídeo
     passos: [
       { texto: 'Às <b>10h</b>, abrir a <b>Visão Geral</b> e mandar print das abas <b>Chegada</b> e <b>Saída</b> no grupo.' },
       { texto: 'Conferir na reserva se há débitos a pagar (café da manhã, toalha etc.).' },
@@ -564,6 +569,7 @@ let atual = 0;
 
 function abrir(i, rolar) {
   atual = i;
+  if (typeof ampliar === 'function') ampliar(false);
   const t = TAREFAS[i];
   document.querySelectorAll('.btn-tarefa').forEach((b) =>
     b.setAttribute('aria-current', +b.dataset.i === i ? 'true' : 'false'));
@@ -644,6 +650,14 @@ $('#b-play').addEventListener('click', () => {
   if (video.paused) { video.play(); $('#b-play').textContent = 'Pausar'; }
   else { video.pause(); $('#b-play').textContent = 'Continuar'; }
 });
+function ampliar(sim) {
+  document.body.classList.toggle('ampliado', sim);
+  $('#b-ampliar').textContent = sim ? '✕ Fechar' : '⤢ Ampliar';
+}
+$('#b-ampliar').addEventListener('click', () => ampliar(!document.body.classList.contains('ampliado')));
+video.addEventListener('click', () => ampliar(!document.body.classList.contains('ampliado')));
+$('#fundo-ampliado').addEventListener('click', () => ampliar(false));
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') ampliar(false); });
 $('#b-reiniciar').addEventListener('click', () => { video.currentTime = 0; video.play(); $('#b-play').textContent = 'Pausar'; });
 document.querySelectorAll('[data-vel]').forEach((b) => b.addEventListener('click', () => {
   velocidade = +b.dataset.vel;
