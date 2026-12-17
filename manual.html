@@ -1,292 +1,661 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Santo Hostel - Manual de Excelência</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <style>
-        :root {
-            --primary-green: #064E3B; /* Verde escuro das imagens */
-            --primary-yellow: #FBBF24; /* Amarelo das imagens */
-            --bg-light: #F9FAFB;
-        }
-        body {
-            font-family: 'Inter', sans-serif;
-            scroll-behavior: smooth;
-            background-color: var(--bg-light);
-            color: #1F2937;
-        }
-        .text-hostel-green { color: var(--primary-green); }
-        .bg-hostel-green { background-color: var(--primary-green); }
-        .text-hostel-yellow { color: var(--primary-yellow); }
-        .bg-hostel-yellow { background-color: var(--primary-yellow); }
-        
-        .card {
-            background: white;
-            border-radius: 1rem;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-            transition: transform 0.2s;
-        }
-        .card:hover {
-            transform: translateY(-5px);
-        }
-        .section-header {
-            border-bottom: 3px solid var(--primary-yellow);
-            display: inline-block;
-            margin-bottom: 2rem;
-            padding-bottom: 0.5rem;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Santo Hostel · Manual da Recepção</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --amarelo: #FFD600;
+    --amarelo-claro: #FFF4B0;
+    --preto: #111111;
+    --cinza: #5B5B55;
+    --linha: #E7E2CF;
+    --fundo: #FDFCF8; /* mesmo "creme" do index.html */
+    --branco: #FFFFFF;
+    --alerta: #B42318;
+    --alerta-fundo: #FDECEA;
+    --ok: #1E6B3A;
+    --raio: 14px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: 'Karla', system-ui, sans-serif;
+    font-size: 17px;
+    line-height: 1.55;
+    color: var(--preto);
+    background: var(--fundo);
+  }
+  h1, h2, h3, .display { font-family: 'Archivo', system-ui, sans-serif; letter-spacing: -0.01em; }
+  a { color: inherit; }
+  button { font: inherit; color: inherit; }
+  :focus-visible { outline: 3px solid var(--preto); outline-offset: 2px; }
+
+  /* ---------- Topo ---------- */
+  .topo {
+    background: var(--amarelo);
+    border-bottom: 3px solid var(--preto);
+  }
+  .topo-inner {
+    max-width: 1400px; margin: 0 auto; padding: 18px 28px;
+    display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+  }
+  .logo { font-family: 'Archivo'; font-weight: 900; font-size: 26px; line-height: .9; text-transform: uppercase; text-decoration: none; }
+  .logo small { display: block; font-size: 13px; font-weight: 700; letter-spacing: .12em; margin-top: 6px; }
+  .topo nav { display: flex; gap: 6px; flex-wrap: wrap; }
+  .topo nav a {
+    text-decoration: none; font-weight: 700; font-size: 15px;
+    padding: 8px 14px; border-radius: 999px; border: 2px solid transparent;
+  }
+  .topo nav a:hover { border-color: var(--preto); }
+  .topo nav a.whats { background: var(--preto); color: var(--amarelo); }
+
+  .intro { max-width: 1400px; margin: 0 auto; padding: 36px 28px 8px; }
+  .intro h1 { font-size: clamp(30px, 4vw, 48px); font-weight: 900; margin: 0 0 6px; }
+  .intro p { margin: 0; color: var(--cinza); font-size: 18px; max-width: 70ch; }
+
+  /* ---------- Área de tarefas ---------- */
+  .tarefas {
+    max-width: 1400px; margin: 0 auto; padding: 24px 28px 48px;
+    display: grid; grid-template-columns: 360px 1fr; gap: 28px; align-items: start;
+  }
+  .lista { display: flex; flex-direction: column; gap: 22px; }
+  .grupo h2 {
+    font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .14em;
+    color: var(--cinza); margin: 0 0 8px 4px;
+  }
+  .grupo ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .btn-tarefa {
+    width: 100%; text-align: left; cursor: pointer;
+    display: grid; grid-template-columns: 40px 1fr auto; align-items: center; gap: 12px;
+    background: var(--branco); border: 2px solid var(--linha); border-radius: var(--raio);
+    padding: 12px 14px; transition: border-color .15s, transform .15s, background .15s;
+  }
+  .btn-tarefa:hover { border-color: var(--preto); transform: translateX(3px); }
+  .btn-tarefa .num {
+    width: 40px; height: 40px; border-radius: 10px; background: var(--fundo);
+    display: grid; place-items: center; font-family: 'Archivo'; font-weight: 900; font-size: 17px;
+  }
+  .btn-tarefa .tit { font-weight: 700; font-size: 16.5px; line-height: 1.25; }
+  .btn-tarefa .sub { display: block; font-weight: 400; font-size: 14px; color: var(--cinza); margin-top: 2px; }
+  .btn-tarefa .seta { font-size: 20px; opacity: .35; }
+  .btn-tarefa[aria-current="true"] { background: var(--amarelo); border-color: var(--preto); }
+  .btn-tarefa[aria-current="true"] .num { background: var(--preto); color: var(--amarelo); }
+  .btn-tarefa[aria-current="true"] .seta { opacity: 1; }
+  .btn-tarefa[aria-current="true"] .sub { color: var(--preto); }
+
+  /* ---------- Painel ---------- */
+  .painel {
+    position: sticky; top: 16px;
+    background: var(--branco); border: 2px solid var(--preto); border-radius: 18px;
+    overflow: hidden; box-shadow: 8px 8px 0 var(--preto);
+  }
+  .painel-cab { padding: 20px 24px 16px; border-bottom: 2px solid var(--linha); }
+  .painel-cab .etiqueta {
+    display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+    background: var(--amarelo); padding: 3px 9px; border-radius: 6px; margin-bottom: 8px;
+  }
+  .painel-cab h2 { margin: 0; font-size: clamp(24px, 2.4vw, 32px); font-weight: 900; line-height: 1.1; }
+  .painel-cab p { margin: 6px 0 0; color: var(--cinza); }
+
+  .painel-corpo { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(280px, 1fr); }
+
+  .video-area { background: #1A1A1A; padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+  .video-moldura {
+    position: relative; aspect-ratio: 16 / 10; border-radius: 10px; overflow: hidden; background: #000;
+  }
+  .video-moldura video { width: 100%; height: 100%; object-fit: contain; display: block; background: #000; }
+  .video-vazio {
+    position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; color: #EDEDED; padding: 24px; gap: 10px;
+    background: repeating-linear-gradient(135deg, #222 0 14px, #262626 14px 28px);
+  }
+  .video-vazio .icone {
+    width: 64px; height: 64px; border-radius: 50%; border: 3px dashed var(--amarelo);
+    display: grid; place-items: center; color: var(--amarelo); font-size: 26px;
+  }
+  .video-vazio strong { font-family: 'Archivo'; font-size: 20px; }
+  .video-vazio span { font-size: 15px; opacity: .75; max-width: 40ch; }
+  .video-vazio code { background: #000; padding: 2px 6px; border-radius: 4px; font-size: 13px; color: var(--amarelo); }
+  .video-moldura.sem-video .video-vazio { display: flex; }
+  .video-moldura.sem-video video { visibility: hidden; }
+
+  .controles { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .controles button {
+    background: #2C2C2C; color: #fff; border: 0; border-radius: 8px; padding: 8px 12px; cursor: pointer;
+    font-weight: 700; font-size: 14px;
+  }
+  .controles button:hover { background: #3A3A3A; }
+  .controles button[aria-pressed="true"] { background: var(--amarelo); color: var(--preto); }
+  .controles .rotulo { color: #AAA; font-size: 13px; margin-left: 6px; }
+  .controles .espaco { flex: 1; }
+
+  .passos-area { padding: 20px 22px 24px; display: flex; flex-direction: column; gap: 16px; max-height: 78vh; overflow: auto; }
+  .passos-area h3 { margin: 0; font-size: 15px; text-transform: uppercase; letter-spacing: .12em; color: var(--cinza); }
+  .passos { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; counter-reset: passo; }
+  .passos li {
+    counter-increment: passo; position: relative; padding: 10px 12px 10px 48px; border-radius: 10px;
+    border: 2px solid transparent; transition: background .2s, border-color .2s;
+  }
+  .passos li::before {
+    content: counter(passo); position: absolute; left: 10px; top: 9px;
+    width: 28px; height: 28px; border-radius: 50%; background: var(--fundo); border: 2px solid var(--linha);
+    display: grid; place-items: center; font-family: 'Archivo'; font-weight: 900; font-size: 14px;
+  }
+  .passos li[data-t] { cursor: pointer; }
+  .passos li[data-t]:hover { border-color: var(--linha); }
+  .passos li.ativo { background: var(--amarelo-claro); border-color: var(--amarelo); }
+  .passos li.ativo::before { background: var(--amarelo); border-color: var(--preto); }
+  .passos li b { font-weight: 700; }
+
+  .aviso { border-radius: 10px; padding: 12px 14px; font-size: 15.5px; border-left: 5px solid; }
+  .aviso.importante { background: var(--alerta-fundo); border-color: var(--alerta); }
+  .aviso.dica { background: var(--fundo); border-color: var(--preto); }
+  .passos li .aviso { margin-top: 8px; font-size: 15px; }
+  .aviso.venda { background: #EAF5EE; border-color: var(--ok); }
+  .aviso.venda strong { color: var(--ok); }
+  .painel-corpo.sem-midia { grid-template-columns: 1fr; }
+  .painel-corpo.sem-midia .video-area { display: none; }
+  .painel-corpo.sem-midia .passos-area { max-height: none; max-width: 760px; }
+  .aviso strong { display: block; font-family: 'Archivo'; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 2px; }
+  .aviso.importante strong { color: var(--alerta); }
+
+  .navegacao { display: flex; justify-content: space-between; gap: 10px; padding-top: 6px; border-top: 2px solid var(--linha); margin-top: auto; }
+  .navegacao button {
+    background: none; border: 2px solid var(--linha); border-radius: 10px; padding: 8px 12px; cursor: pointer; font-weight: 700; font-size: 14px;
+  }
+  .navegacao button:hover:not(:disabled) { border-color: var(--preto); }
+  .navegacao button:disabled { opacity: .35; cursor: default; }
+
+  /* ---------- Consulta rápida ---------- */
+  .consulta { background: var(--preto); color: #F3F3F3; border-top: 3px solid var(--amarelo); }
+  .consulta-inner { max-width: 1400px; margin: 0 auto; padding: 48px 28px 56px; }
+  .consulta h2.secao { color: var(--amarelo); font-size: clamp(26px, 3vw, 38px); font-weight: 900; margin: 0 0 6px; }
+  .consulta .lead { color: #BBB; margin: 0 0 28px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
+  .card { background: #1C1C1C; border: 1px solid #2E2E2E; border-radius: var(--raio); padding: 20px 22px; scroll-margin-top: 20px; }
+  .card h3 { margin: 0 0 12px; font-size: 20px; color: var(--amarelo); font-weight: 900; }
+  .card h4 { margin: 14px 0 4px; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; color: #fff; font-family: 'Archivo'; }
+  .card ul { margin: 0; padding-left: 20px; }
+  .card li { margin: 4px 0; }
+  .card p { margin: 6px 0; }
+  .card .nota { color: #AAA; font-size: 15px; }
+  .turnos { width: 100%; border-collapse: collapse; font-size: 16px; }
+  .turnos td { padding: 8px 0; border-bottom: 1px solid #2E2E2E; }
+  .turnos td:first-child { font-weight: 700; color: #fff; }
+  .turnos td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+  .card.destaque { background: var(--amarelo); color: var(--preto); border-color: var(--amarelo); }
+  .card.destaque h3 { color: var(--preto); }
+
+  .rodape { text-align: center; padding: 40px 28px 56px; }
+  .rodape h2 { font-size: 32px; font-weight: 900; margin: 0 0 6px; }
+  .rodape p { color: var(--cinza); margin: 0 0 20px; }
+  .rodape a.cta {
+    display: inline-block; background: var(--amarelo); border: 2px solid var(--preto); box-shadow: 4px 4px 0 var(--preto);
+    padding: 12px 22px; border-radius: 12px; text-decoration: none; font-weight: 700;
+  }
+  .rodape a.cta:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--preto); }
+
+  /* ---------- Responsivo ---------- */
+  @media (max-width: 1180px) {
+    .painel-corpo { grid-template-columns: 1fr; }
+    .passos-area { max-height: none; }
+  }
+  @media (max-width: 860px) {
+    .tarefas { grid-template-columns: 1fr; }
+    .painel { position: static; box-shadow: 5px 5px 0 var(--preto); }
+    .topo nav { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; scroll-behavior: auto !important; }
+  }
+</style>
 </head>
 <body>
 
-    <!-- Hero Section (Slide 1) -->
-    <header class="min-height-screen flex flex-col items-center justify-center py-20 px-6 text-center bg-white relative overflow-hidden">
-        <div class="absolute top-0 right-0 w-64 h-64 bg-yellow-50 rounded-full -mr-20 -mt-20 opacity-50"></div>
-        <div class="absolute bottom-0 left-0 w-64 h-64 bg-green-50 rounded-full -ml-20 -mb-20 opacity-50"></div>
-        
-        <h1 class="text-6xl md:text-8xl font-black mb-2 tracking-tighter">
-            <span class="text-hostel-yellow block">SANTO</span>
-            <span class="text-hostel-green block leading-none">HOSTEL</span>
-        </h1>
-        <p class="text-xl md:text-2xl text-gray-600 mt-6 font-medium">Manual de Excelência em Recepção • 2026</p>
-        <div class="w-16 h-1 bg-hostel-green my-8 mx-auto"></div>
-        <p class="text-lg italic text-gray-500">Seja bem-vindo. Estamos felizes em tê-lo conosco!</p>
-        
-        <a href="#programa" class="mt-12 animate-bounce text-hostel-green text-3xl">
-            <i class="fas fa-chevron-down"></i>
-        </a>
-    </header>
+<header class="topo">
+  <div class="topo-inner">
+    <a class="logo" href="index.html">Santo<br>Hostel<small>Manual da Recepção</small></a>
+    <nav aria-label="Seções">
+      <a href="#tarefas">Passo a passo</a>
+      <a href="#consulta">Consulta rápida</a>
+      <a class="whats" href="https://wa.me/557391524222" target="_blank" rel="noopener">Falar com o Cainan</a>
+    </nav>
+  </div>
+</header>
 
-    <!-- O Programa (Slide 2) -->
-    <section id="programa" class="bg-hostel-green text-white py-24 px-6 text-center">
-        <div class="max-w-4xl mx-auto">
-            <h2 class="text-4xl md:text-6xl font-bold text-hostel-yellow mb-4">O Programa de Voluntariado</h2>
-            <p class="text-xl md:text-2xl font-light opacity-90">Comprometimento e Excelência na Hospitalidade</p>
+<div class="intro">
+  <h1>Seja bem-vindo à equipe.</h1>
+  <p>Escolha uma tarefa na lista. O vídeo mostra o caminho no sistema, e os passos escritos ficam ao lado para você conferir.</p>
+</div>
+
+<main id="tarefas" class="tarefas">
+  <div class="lista" id="lista" aria-label="Tarefas"></div>
+
+  <section class="painel" aria-live="polite">
+    <div class="painel-cab">
+      <span class="etiqueta" id="p-grupo"></span>
+      <h2 id="p-titulo"></h2>
+      <p id="p-resumo"></p>
+    </div>
+    <div class="painel-corpo">
+      <div class="video-area">
+        <div class="video-moldura" id="moldura">
+          <video id="video" muted loop playsinline autoplay preload="metadata"></video>
+          <div class="video-vazio">
+            <div class="icone" aria-hidden="true">▶</div>
+            <strong>Vídeo em produção</strong>
+            <span>Enquanto isso, siga os passos escritos ao lado.</span>
+            <span>Arquivo esperado: <code id="p-arquivo"></code></span>
+          </div>
         </div>
-    </section>
-
-    <!-- Critérios de Avaliação (Slide 4) -->
-    <section class="py-20 px-6 max-w-6xl mx-auto">
-        <h2 class="text-3xl font-bold text-hostel-green section-header">Critérios de Avaliação</h2>
-        <div class="grid md:grid-cols-2 gap-12 items-center">
-            <div class="text-center">
-                <span class="text-8xl font-black text-hostel-yellow">100%</span>
-                <p class="text-xl font-bold text-gray-700 mt-2">Sucesso nas Tarefas</p>
-            </div>
-            <div class="card p-8 border-l-8 border-hostel-green">
-                <ul class="space-y-4 text-lg">
-                    <li class="flex items-center"><i class="fas fa-check text-hostel-yellow mr-3"></i> Disponibilidade e Pontualidade</li>
-                    <li class="flex items-center"><i class="fas fa-check text-hostel-yellow mr-3"></i> Produtividade e Eficiência</li>
-                    <li class="flex items-center"><i class="fas fa-check text-hostel-yellow mr-3"></i> Organização Impecável</li>
-                    <li class="flex items-center"><i class="fas fa-check text-hostel-yellow mr-3"></i> Competência na Execução</li>
-                </ul>
-            </div>
+        <div class="controles" id="controles">
+          <button type="button" id="b-play">Pausar</button>
+          <button type="button" id="b-reiniciar">Recomeçar</button>
+          <span class="espaco"></span>
+          <span class="rotulo">Velocidade</span>
+          <button type="button" data-vel="0.5" aria-pressed="false">0,5×</button>
+          <button type="button" data-vel="1" aria-pressed="true">1×</button>
+          <button type="button" data-vel="1.5" aria-pressed="false">1,5×</button>
         </div>
-    </section>
+      </div>
 
-    <!-- Escalas e Benefícios (Slide 5) -->
-    <section class="py-20 px-6 bg-gray-100">
-        <div class="max-w-6xl mx-auto">
-            <h2 class="text-3xl font-bold text-hostel-green section-header">Escalas e Benefícios</h2>
-            
-            <div class="overflow-x-auto card mb-8">
-                <table class="w-full text-left">
-                    <thead class="bg-hostel-green text-white">
-                        <tr>
-                            <th class="p-4">Turno</th>
-                            <th class="p-4">Horário</th>
-                            <th class="p-4">Frequência</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-gray-200">
-                        <tr>
-                            <td class="p-4 font-bold">Manhã</td>
-                            <td class="p-4">08:00 AM às 13:00 PM</td>
-                            <td class="p-4">Diário</td>
-                        </tr>
-                        <tr class="bg-gray-50">
-                            <td class="p-4 font-bold">Tarde</td>
-                            <td class="p-4">13:00 PM às 18:00 PM</td>
-                            <td class="p-4">Diário</td>
-                        </tr>
-                        <tr>
-                            <td class="p-4 font-bold">Noite</td>
-                            <td class="p-4">18:00 PM às 23:00 PM</td>
-                            <td class="p-4">Diário</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-
-            <div class="grid md:grid-cols-2 gap-6">
-                <div class="bg-yellow-100 p-6 rounded-xl border-l-4 border-hostel-yellow">
-                    <h3 class="font-bold text-hostel-green mb-2"><i class="fas fa-coffee mr-2"></i> Folgas</h3>
-                    <p>1x por semana, programada conforme disponibilidade da equipe.</p>
-                </div>
-                <div class="bg-green-100 p-6 rounded-xl border-l-4 border-hostel-green">
-                    <h3 class="font-bold text-hostel-green mb-2"><i class="fas fa-soap mr-2"></i> Lavanderia</h3>
-                    <p>Grátis 1x por semana (disponível até as 14h).</p>
-                </div>
-            </div>
+      <div class="passos-area">
+        <h3>Passo a passo</h3>
+        <ol class="passos" id="p-passos"></ol>
+        <div id="p-avisos" style="display:flex;flex-direction:column;gap:10px"></div>
+        <div class="navegacao">
+          <button type="button" id="b-ant">← Anterior</button>
+          <button type="button" id="b-prox">Próxima tarefa →</button>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
+</main>
 
-    <!-- Responsabilidades Fundamentais (Slide 6) -->
-    <section class="py-20 px-6 max-w-6xl mx-auto">
-        <h2 class="text-3xl font-bold text-hostel-green section-header">Responsabilidades Fundamentais</h2>
-        <div class="grid md:grid-cols-3 gap-8">
-            <div class="card p-8 text-center border-t-4 border-hostel-green">
-                <i class="fas fa-star text-hostel-yellow text-4xl mb-4"></i>
-                <h3 class="text-xl font-bold mb-4">Atendimento</h3>
-                <p class="text-gray-600">Ajudar e informar hóspedes sobre o hostel e nossa cidade.</p>
-            </div>
-            <div class="card p-8 text-center border-t-4 border-hostel-green">
-                <i class="fab fa-whatsapp text-hostel-yellow text-4xl mb-4"></i>
-                <h3 class="text-xl font-bold mb-4">Comunicação</h3>
-                <p class="text-gray-600">Estar disponível para contato direto com o anfitrião Cainan.</p>
-            </div>
-            <div class="card p-8 text-center border-t-4 border-hostel-green">
-                <i class="fas fa-broom text-hostel-yellow text-4xl mb-4"></i>
-                <h3 class="text-xl font-bold mb-4">Zeladoria</h3>
-                <p class="text-gray-600">Varrer o salão todos os dias e manter tudo ordenado.</p>
-            </div>
-        </div>
-    </section>
+<section id="consulta" class="consulta">
+  <div class="consulta-inner">
+    <h2 class="secao">Consulta rápida</h2>
+    <p class="lead">Regras e horários para ter sempre à mão.</p>
 
-    <!-- Gestão de Luzes (Slide 7) -->
-    <section class="py-20 px-6 bg-white">
-        <div class="max-w-6xl mx-auto">
-            <h2 class="text-3xl font-bold text-hostel-green section-header">Gestão de Luzes e Áreas Comuns</h2>
-            <div class="grid md:grid-cols-2 gap-12 items-center">
-                <div class="space-y-8">
-                    <div>
-                        <h3 class="font-bold text-hostel-green text-xl mb-2 flex items-center">
-                            <i class="fas fa-sun mr-2 text-hostel-yellow"></i> Turno Manhã
-                        </h3>
-                        <p class="text-lg">Apagar luzes do banheiro.</p>
-                    </div>
-                    <div>
-                        <h3 class="font-bold text-hostel-green text-xl mb-2 flex items-center">
-                            <i class="fas fa-cloud-sun mr-2 text-hostel-yellow"></i> Turno Tarde
-                        </h3>
-                        <p class="text-lg">Acender recepção/bar e salão. Guardar louças (16h-17h).</p>
-                    </div>
-                    <div>
-                        <h3 class="font-bold text-hostel-green text-xl mb-2 flex items-center">
-                            <i class="fas fa-moon mr-2 text-hostel-yellow"></i> Turno Noite
-                        </h3>
-                        <p class="text-lg">Recolher redes, luz apenas no banheiro ao final.</p>
-                    </div>
-                </div>
-                <div class="relative group">
-                    <img src="https://images.unsplash.com/photo-1555854877-bab0e564b8d5?auto=format&fit=crop&q=80&w=800" alt="Área Comum Hostel" class="rounded-2xl shadow-xl w-full h-80 object-cover">
-                    <div class="absolute inset-0 bg-hostel-green opacity-10 group-hover:opacity-0 transition-opacity rounded-2xl"></div>
-                </div>
-            </div>
-        </div>
-    </section>
+    <div class="cards">
+      <article class="card" id="turnos">
+        <h3>Turnos e folgas</h3>
+        <table class="turnos">
+          <tr><td>Manhã</td><td>08:00 às 13:00</td></tr>
+          <tr><td>Tarde</td><td>13:00 às 18:00</td></tr>
+          <tr><td>Noite</td><td>18:00 às 23:00</td></tr>
+        </table>
+        <p class="nota" style="margin-top:12px">Folga 1x por semana, programada conforme a disponibilidade da equipe.</p>
+        <p class="nota">Lavanderia grátis 1x por semana para o voluntário (disponível depois das 14h).</p>
+      </article>
 
-    <!-- Navegação PMS (Slide 8) -->
-    <section class="py-20 px-6 bg-gray-50">
-        <div class="max-w-6xl mx-auto">
-            <h2 class="text-3xl font-bold text-hostel-green section-header">Navegação no Sistema (PMS)</h2>
-            <div class="grid md:grid-cols-2 gap-12">
-                <div>
-                    <h3 class="text-xl font-bold mb-6 text-gray-700">Fluxo para Hóspedes sem Reserva:</h3>
-                    <ol class="space-y-4 list-decimal list-inside text-lg text-gray-600">
-                        <li class="pl-2">Escolher Data no Calendário</li>
-                        <li class="pl-2">Plano de Tarifa > Buscar</li>
-                        <li class="pl-2">Criar Novo Hóspede (Nome e E-mail)</li>
-                        <li class="pl-2">Reservar e Efetuar Check-in</li>
-                    </ol>
-                    <p class="mt-10 italic text-sm text-gray-400">*Sempre checar o balãozinho de informações no mapa de reservas.</p>
-                </div>
-                <div class="bg-white p-4 rounded-xl shadow-lg">
-                    <div class="bg-gray-200 h-64 rounded flex items-center justify-center text-gray-400">
-                        <i class="fas fa-desktop text-6xl"></i>
-                    </div>
-                    <p class="text-center mt-2 text-xs text-gray-400">Interface do Sistema de Reservas</p>
-                </div>
-            </div>
-        </div>
-    </section>
+      <article class="card destaque" id="importante">
+        <h3>É importante</h3>
+        <ul>
+          <li>Manter tudo limpo e ordenado.</li>
+          <li>Estar dentro da recepção no horário do turno.</li>
+          <li>Ajudar e informar os hóspedes sobre o hostel e a cidade.</li>
+          <li>Estar disponível no WhatsApp para falar com o anfitrião (Cainan).</li>
+          <li>Varrer o salão todos os dias.</li>
+          <li>Não temos serviço de lavagem de roupa para hóspedes.</li>
+          <li><b>Não recebemos dinheiro.</b> Bebidas e serviços só no cartão ou Pix. Diárias em dinheiro só em último caso, avisando o anfitrião.</li>
+        </ul>
+      </article>
 
-    <!-- Vendas e Consumo (Slide 9) -->
-    <section class="py-20 px-6 max-w-6xl mx-auto">
-        <h2 class="text-3xl font-bold text-hostel-green section-header">Vendas e Consumo</h2>
-        <div class="grid md:grid-cols-3 gap-8">
-            <div class="card overflow-hidden">
-                <img src="https://images.unsplash.com/photo-1546173159-315724a31696?auto=format&fit=crop&q=80&w=400" class="w-full h-48 object-cover">
-                <div class="p-6">
-                    <h3 class="font-bold text-hostel-green">Bebidas & Itens</h3>
-                    <p class="text-sm text-gray-500">Coca-Cola, Budweiser, Águas.</p>
-                </div>
-            </div>
-            <div class="card overflow-hidden">
-                <div class="w-full h-48 bg-gray-100 flex items-center justify-center text-gray-300">
-                    <i class="fas fa-concierge-bell text-5xl"></i>
-                </div>
-                <div class="p-6">
-                    <h3 class="font-bold text-hostel-green">Serviços</h3>
-                    <p class="text-sm text-gray-500">Aluguel de toalhas e cadeados.</p>
-                </div>
-            </div>
-            <div class="bg-green-50 p-6 rounded-xl border-2 border-dashed border-hostel-green">
-                <h3 class="font-bold text-hostel-green mb-4 text-center underline">Passo a Passo:</h3>
-                <ul class="space-y-3">
-                    <li><i class="fas fa-circle text-hostel-yellow text-[8px] mr-2 align-middle"></i> Clicar no Hóspede</li>
-                    <li><i class="fas fa-circle text-hostel-yellow text-[8px] mr-2 align-middle"></i> Selecionar "Consumo"</li>
-                    <li><i class="fas fa-circle text-hostel-yellow text-[8px] mr-2 align-middle"></i> Adicionar Item e <strong>Salvar</strong></li>
-                    <li><i class="fas fa-circle text-hostel-yellow text-[8px] mr-2 align-middle"></i> Lançar Pagamento Parcial</li>
-                </ul>
-            </div>
-        </div>
-    </section>
+      <article class="card" id="luzes">
+        <h3>Luzes</h3>
+        <h4>Turno manhã · apagar</h4>
+        <ul><li>Banheiro</li><li>Redes</li></ul>
+        <h4>Turno tarde · acender</h4>
+        <ul><li>Lâmpadas da recepção / bar</li><li>Salão</li><li>Redes</li></ul>
+        <h4>Turno noite · ao sair</h4>
+        <ul><li>Deixar ligadas somente as luzes da rede e do banheiro.</li></ul>
+        <h4>Ao sair da recepção</h4>
+        <ul>
+          <li>Apagar as luzes da recepção e do café.</li>
+          <li>Fechar a janela da recepção.</li>
+          <li><b>Nunca desligar o computador.</b> Só pausar a música.</li>
+        </ul>
+      </article>
 
-    <!-- Check-out e Day-use (Slide 10) -->
-    <section class="py-20 px-6 bg-gray-900 text-white">
-        <div class="max-w-6xl mx-auto">
-            <h2 class="text-3xl font-bold text-hostel-yellow section-header">Check-out e Day-use</h2>
-            <div class="grid md:grid-cols-2 gap-8">
-                <div class="bg-white/10 p-8 rounded-2xl backdrop-blur-sm">
-                    <h3 class="text-xl font-bold text-hostel-yellow mb-6 flex items-center">
-                        <i class="fas fa-door-open mr-3"></i> Checkout (até 11h)
-                    </h3>
-                    <ul class="space-y-4">
-                        <li class="flex items-center"><i class="fas fa-check text-hostel-yellow mr-3"></i> Consultar débitos no sistema.</li>
-                        <li class="flex items-center"><i class="fas fa-check text-hostel-yellow mr-3"></i> Perguntar sobre a experiência.</li>
-                        <li class="flex items-center"><i class="fas fa-check text-hostel-yellow mr-3 font-bold"></i> Pedir Avaliação: Fundamental!</li>
-                    </ul>
-                </div>
-                <div class="bg-white/10 p-8 rounded-2xl backdrop-blur-sm">
-                    <h3 class="text-xl font-bold text-hostel-yellow mb-6 flex items-center">
-                        <i class="fas fa-suitcase mr-3"></i> Day-use (R$ 30,00)
-                    </h3>
-                    <p class="mb-4">Permite uso de todas as dependências, exceto quartos.</p>
-                    <p class="text-sm opacity-70 italic">*Guardar bagagem é cortesia na recepção.</p>
-                </div>
-            </div>
-        </div>
-    </section>
+      <article class="card" id="day-use">
+        <h3>Day-use e bagagem</h3>
+        <h4>Day-use · R$ 30,00</h4>
+        <ul>
+          <li>O hóspede usa todas as áreas do hostel, menos o quarto: pode tomar banho, usar a cozinha e a sala de TV e deixar as malas na recepção.</li>
+          <li>Sem day-use, quem espera o voo pode ficar só no salão.</li>
+          <li>Check-out até as 11h. Depois disso, oferecer o day-use.</li>
+        </ul>
+        <h4>Guardar bagagem · R$ 20,00</h4>
+        <ul>
+          <li>As malas ficam dentro da recepção até as 23h do mesmo dia. <b>Nunca ficam para o dia seguinte.</b></li>
+          <li>Sempre oferecer o day-use antes: por R$ 10,00 a mais, o hóspede também toma banho e usa a cozinha e a sala de TV.</li>
+        </ul>
+      </article>
 
-    <!-- Dúvidas (Slide 11) -->
-    <footer class="bg-hostel-yellow py-24 px-6 text-center">
-        <div class="max-w-xl mx-auto">
-            <h2 class="text-5xl font-black text-hostel-green mb-8">Dúvidas?</h2>
-            <p class="text-xl text-hostel-green mb-10 font-medium">Fale com o Cainan no WhatsApp</p>
-            
-            <a href="https://wa.me/seunumeroaqui" target="_blank" class="inline-block bg-hostel-green text-white p-6 rounded-full text-4xl shadow-2xl hover:scale-110 transition-transform">
-                <i class="fab fa-whatsapp"></i>
-            </a>
-            
-            <p class="mt-16 text-hostel-green font-bold tracking-wider uppercase">
-                Vamos fazer de 2026 um ano incrível no Santo Hostel!
-            </p>
-        </div>
-    </footer>
+      <article class="card" id="checkin-rapido">
+        <h3>Na chegada do hóspede</h3>
+        <ul>
+          <li>Recepção funciona das 08h às 23h. Avise o hóspede.</li>
+          <li>Booking, Airbnb e Expedia <b>já estão pagas</b>.</li>
+          <li>Reserva pelo site ou contato direto: <b>sempre cobrar no check-in</b>. O cartão do site é só garantia.</li>
+          <li><b>Hóspede que não chegou até as 22h45: avisar no grupo do WhatsApp (urgente).</b></li>
+        </ul>
+      </article>
 
+      <article class="card" id="avaliacao">
+        <h3>Como você é avaliado</h3>
+                <ul>
+          <li>Tarefas da lista feitas com sucesso</li>
+          <li>Disponibilidade e pontualidade</li>
+          <li>Produtividade e organização</li>
+          <li>Competência na execução</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<footer class="rodape">
+  <h2>Ficou com dúvida?</h2>
+  <p>Pergunte antes de lançar algo errado no sistema. É mais rápido do que corrigir depois.</p>
+  <a class="cta" href="https://wa.me/557391524222" target="_blank" rel="noopener">Chamar o Cainan no WhatsApp</a>
+</footer>
+
+<script>
+/*
+  COMO ADICIONAR UM VÍDEO
+  1. Salve o arquivo em videos/manual/ com o nome indicado em "video".
+  2. Opcional: preencha "t" (segundos) em cada passo para o passo acender
+     sozinho enquanto o vídeo toca e para poder clicar no passo e pular até ele.
+*/
+const TAREFAS = [
+  {
+    id: 'inicio-turno', grupo: 'Rotina do turno',
+    titulo: 'Começar o turno',
+    sub: 'Recepção, calendário e salão',
+    resumo: 'O que fazer assim que você chega na recepção.',
+    video: null, // esta tarefa não tem vídeo
+    passos: [
+      { texto: 'Limpar e organizar a recepção.' },
+      { texto: 'Abrir o <b>Calendário</b> no Artaxnet e conferir quem chega e quem sai hoje.' },
+      { texto: 'Passar o mouse sobre cada <b>balão de reserva</b> para ler os recados das operadoras ou do anfitrião (ex.: horário de chegada).' },
+      { texto: 'Turno manhã: no fim do turno, <b>varrer o salão</b> e passar pano nas mesas.' },
+    ],
+    avisos: [
+      { tipo: 'importante', texto: '<b>Urgente:</b> se algum hóspede não chegou para o check-in até as <b>22h45</b>, avise no grupo do WhatsApp.' },
+    ],
+  },
+  {
+    id: 'checkin', grupo: 'Check-in',
+    titulo: 'Fazer check-in',
+    sub: 'Hóspede que já tem reserva',
+    resumo: 'Do “bem-vindo” até o botão Efetuar Checkin.',
+    video: 'videos/manual/checkin.mp4',
+    passos: [
+      { texto: 'Receber o hóspede e dar as boas-vindas.' },
+      { texto: 'Pedir um <b>documento com foto</b> e mandar foto da frente e do verso no grupo.',
+        dica: 'Se aparecer um <b>sininho</b> na frente da reserva, não precisa pedir o documento.' },
+      { texto: 'Abrir a reserva e ver o <b>Saldo a Pagar</b>. Se houver saldo, cobrar (Pix ou cartão) e mandar foto do comprovante no grupo.',
+        dica: 'Booking, Airbnb e Expedia já estão pagas. Reserva pelo site ou contato direto: sempre cobrar no check-in.' },
+      { texto: 'Passar a <b>senha do portão</b> e avisar o horário da recepção: 08h às 23h.' },
+      { texto: 'Levar o hóspede até o quarto e mostrar áreas sociais, cozinha e banheiros.' },
+      { texto: 'Na reserva, clicar em <b>Efetuar Checkin</b>.' },
+    ],
+    avisos: [
+      { tipo: 'venda', rotulo: 'Oferecer upgrade', texto: 'Mulher com reserva no <b>quarto misto</b>? Ofereça trocar para o <b>quarto feminino</b> por <b>R$ 15,00 a mais por dia</b>.' },
+    ],
+  },
+  {
+    id: 'sem-reserva', grupo: 'Check-in',
+    titulo: 'Hóspede sem reserva',
+    sub: 'Criar a reserva no balcão',
+    resumo: 'Quem chega sem reserva: crie uma nova e o sistema mostra o preço do dia.',
+    video: 'videos/manual/sem-reserva.mp4',
+    passos: [
+      { texto: 'No <b>Calendário</b>, escolher a data e a cama ou quarto livre.' },
+      { texto: 'Em <b>Plano de Tarifa</b>, escolher <b>Não Reembolsável</b> e clicar em <b>Buscar</b>. Aparece o preço do dia.' },
+      { texto: 'Criar o novo hóspede com <b>nome e e-mail</b>.' },
+      { texto: 'Clicar em <b>Reservar</b>.' },
+      { texto: 'Cobrar a estadia (veja “Pagamento no balcão”) e depois clicar em <b>Efetuar Checkin</b>.' },
+    ],
+    avisos: [],
+  },
+  {
+    id: 'pag-ota', grupo: 'Pagamentos',
+    titulo: 'Pagamento Booking, Expedia ou Airbnb',
+    sub: 'Lançar o valor que a plataforma paga',
+    resumo: 'As plataformas pagam o hostel todo dia 15 do mês seguinte. O lançamento precisa refletir isso.',
+    video: 'videos/manual/pagamento-plataforma.mp4',
+    passos: [
+      { texto: 'Abrir a reserva e clicar em <b>Pagamento</b>.' },
+      { texto: 'Em <b>Valor</b>, colocar o valor da reserva.' },
+      { texto: 'Em <b>Data</b>, colocar sempre o <b>dia 15 do mês seguinte</b>.' },
+      { texto: 'Em <b>Forma de pagamento</b>, escolher <b>Pagamento Booking</b> ou <b>Pagamento Expedia</b>, conforme a origem.' },
+      { texto: 'Clicar em <b>Salvar</b>.' },
+    ],
+    avisos: [
+      { tipo: 'importante', texto: 'Preencher somente esses campos. Não mexer nos outros.' },
+    ],
+  },
+  {
+    id: 'pag-balcao', grupo: 'Pagamentos',
+    titulo: 'Pagamento no balcão',
+    sub: 'Contato direto e reservas do site',
+    resumo: 'Quando o hóspede paga a estadia na recepção.',
+    video: 'videos/manual/pagamento-balcao.mp4',
+    passos: [
+      { texto: 'Abrir a reserva e clicar em <b>Pagamento</b>.' },
+      { texto: 'Em <b>Valor</b>, colocar o valor cobrado.' },
+      { texto: 'Em <b>Forma de pagamento</b>, escolher <b>Cartão de Débito</b>, <b>Cartão de Crédito</b> ou <b>PIX</b>.' },
+      { texto: 'Clicar em <b>Salvar</b>.' },
+      { texto: 'Mandar foto do comprovante no grupo.' },
+    ],
+    avisos: [
+      { tipo: 'importante', texto: 'Não aceitamos dinheiro. Só se o hóspede não tiver mesmo outra opção para pagar a diária: aceite e avise o anfitrião.' },
+      { tipo: 'dica', texto: 'Reserva feita pelo site: sempre cobrar. O cartão pedido no site é só garantia.' },
+    ],
+  },
+  {
+    id: 'pag-alterar', grupo: 'Pagamentos',
+    titulo: 'Alterar um pagamento',
+    sub: 'Corrigir valor ou forma lançados errado',
+    resumo: 'Como corrigir um pagamento que já foi salvo.',
+    video: 'videos/manual/alterar-pagamento.mp4',
+    passos: [],
+    avisos: [
+      { tipo: 'dica', texto: 'Os passos desta tarefa vão entrar junto com o vídeo. Até lá, não apague pagamentos: chame o Cainan.' },
+    ],
+  },
+  {
+    id: 'bebidas', grupo: 'Vendas',
+    titulo: 'Lançar bebidas',
+    sub: 'Consumo do bar',
+    resumo: 'Lance a bebida na reserva do hóspede e receba na hora.',
+    video: 'videos/manual/bebidas.mp4',
+    passos: [
+      { texto: 'Abrir a reserva do hóspede e clicar em <b>Consumos</b>.' },
+      { texto: 'No <b>Estoque Geral</b>, à direita, clicar na bebida. Ajustar a quantidade se precisar.' },
+      { texto: 'Clicar em <b>Salvar</b>.' },
+      { texto: 'Voltar na reserva, clicar em <b>Pagamento</b> e lançar o valor (cartão ou Pix).' },
+    ],
+    avisos: [
+      { tipo: 'importante', texto: 'Bebidas só no cartão ou Pix. Tente sempre receber no momento da venda.' },
+    ],
+  },
+  {
+    id: 'servicos', grupo: 'Vendas',
+    titulo: 'Lançar serviços',
+    sub: 'Toalha, day-use, cadeado…',
+    resumo: 'Serviços extras são lançados na ficha completa da reserva.',
+    video: 'videos/manual/servicos.mp4',
+    passos: [
+      { texto: 'Abrir a reserva e clicar em <b>Ver Reserva</b>.' },
+      { texto: 'No menu de cima, clicar em <b>Serviço</b>.' },
+      { texto: 'Clicar em <b>Adicionar Serviço</b> e escolher o serviço.' },
+      { texto: 'Clicar em <b>Salvar</b>.' },
+      { texto: 'Lançar o pagamento na reserva (cartão ou Pix).' },
+    ],
+    avisos: [
+      { tipo: 'importante', texto: 'Não aceitamos dinheiro em espécie.' },
+      { tipo: 'dica', texto: 'Day-use custa R$ 30,00. Guardar bagagem custa R$ 20,00.' },
+    ],
+  },
+  {
+    id: 'checkout', grupo: 'Check-out',
+    titulo: 'Fazer check-out',
+    sub: 'Turno manhã · até as 11h',
+    resumo: 'Todos os hóspedes devem descer até as 11h para fazer o check-out.',
+    video: 'videos/manual/checkout.mp4',
+    passos: [
+      { texto: 'Às <b>10h</b>, abrir a <b>Visão Geral</b> e mandar print das abas <b>Chegada</b> e <b>Saída</b> no grupo.' },
+      { texto: 'Conferir na reserva se há débitos a pagar (café da manhã, toalha etc.).' },
+      { texto: 'Se o hóspede contratou <b>toalha</b> ou <b>cadeado</b>, receber de volta.' },
+      { texto: 'Perguntar se foi tudo bem com a hospedagem.' },
+      { texto: 'Lembrar o hóspede de <b>deixar uma avaliação</b>. É muito importante para nós.' },
+      { texto: 'Se ele quiser ficar depois das 11h ou deixar as malas, oferecer o <b>day-use</b>.' },
+      { texto: 'Na reserva, clicar em <b>Efetuar Checkout</b>.' },
+    ],
+    avisos: [
+      { tipo: 'dica', texto: 'Guardar bagagem custa R$ 20,00, só até as 23h do mesmo dia. Ofereça antes o day-use (R$ 30,00): inclui banho, cozinha, sala de TV e malas na recepção.' },
+    ],
+  },
+];
+
+const $ = (s) => document.querySelector(s);
+const lista = $('#lista');
+const video = $('#video');
+const moldura = $('#moldura');
+let atual = 0;
+
+// Monta a lista de botões, agrupada
+(function montarLista() {
+  const grupos = {};
+  TAREFAS.forEach((t, i) => (grupos[t.grupo] ||= []).push(i));
+  Object.entries(grupos).forEach(([nome, idxs]) => {
+    const g = document.createElement('div');
+    g.className = 'grupo';
+    g.innerHTML = `<h2>${nome}</h2><ul></ul>`;
+    idxs.forEach((i) => {
+      const t = TAREFAS[i];
+      const li = document.createElement('li');
+      li.innerHTML = `<button type="button" class="btn-tarefa" data-i="${i}">
+          <span class="num">${i + 1}</span>
+          <span class="tit">${t.titulo}<span class="sub">${t.sub}</span></span>
+          <span class="seta" aria-hidden="true">→</span>
+        </button>`;
+      g.querySelector('ul').appendChild(li);
+    });
+    lista.appendChild(g);
+  });
+  lista.addEventListener('click', (e) => {
+    const b = e.target.closest('.btn-tarefa');
+    if (!b) return;
+    abrir(+b.dataset.i, true);
+  });
+})();
+
+function abrir(i, rolar) {
+  atual = i;
+  const t = TAREFAS[i];
+  document.querySelectorAll('.btn-tarefa').forEach((b) =>
+    b.setAttribute('aria-current', +b.dataset.i === i ? 'true' : 'false'));
+
+  $('#p-grupo').textContent = t.grupo;
+  $('#p-titulo').textContent = t.titulo;
+  $('#p-resumo').textContent = t.resumo;
+  $('#p-arquivo').textContent = t.video || '';
+
+  const ol = $('#p-passos');
+  ol.innerHTML = '';
+  t.passos.forEach((p) => {
+    const li = document.createElement('li');
+    li.innerHTML = p.texto;
+    [].concat(p.dica || []).forEach((d) => {
+      li.insertAdjacentHTML('beforeend', `<div class="aviso dica"><strong>Dica</strong>${d}</div>`);
+    });
+    if (typeof p.t === 'number') {
+      li.dataset.t = p.t;
+      li.title = 'Ver este passo no vídeo';
+    }
+    ol.appendChild(li);
+  });
+  ol.parentElement.querySelector('h3').style.display = t.passos.length ? '' : 'none';
+
+  $('#p-avisos').innerHTML = t.avisos.map((a) =>
+    `<div class="aviso ${a.tipo}"><strong>${a.rotulo || (a.tipo === 'importante' ? 'Atenção' : 'Dica')}</strong>${a.texto}</div>`).join('');
+
+  $('#b-ant').disabled = i === 0;
+  $('#b-prox').disabled = i === TAREFAS.length - 1;
+
+  // vídeo (tarefa com video: null não mostra a área de vídeo)
+  const corpo = document.querySelector('.painel-corpo');
+  corpo.classList.toggle('sem-midia', !t.video);
+  if (!t.video) {
+    video.pause();
+    video.removeAttribute('src');
+    video.load();
+  } else {
+    moldura.classList.remove('sem-video');
+    $('#controles').style.display = '';
+    video.src = t.video;
+    video.playbackRate = velocidade;
+    video.play().catch(() => {});
+    $('#b-play').textContent = 'Pausar';
+  }
+
+  history.replaceState(null, '', '#' + t.id);
+  if (rolar && window.innerWidth <= 860) {
+    document.querySelector('.painel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+
+// Sem arquivo de vídeo: mostra o aviso "em produção"
+video.addEventListener('error', () => {
+  moldura.classList.add('sem-video');
+  $('#controles').style.display = 'none';
+});
+
+// Destaca o passo atual conforme o vídeo avança (quando os tempos "t" estão preenchidos)
+video.addEventListener('timeupdate', () => {
+  const itens = [...document.querySelectorAll('#p-passos li[data-t]')];
+  if (!itens.length) return;
+  let ativo = null;
+  itens.forEach((li) => { if (video.currentTime >= +li.dataset.t) ativo = li; });
+  itens.forEach((li) => li.classList.toggle('ativo', li === ativo));
+});
+$('#p-passos').addEventListener('click', (e) => {
+  const li = e.target.closest('li[data-t]');
+  if (!li) return;
+  video.currentTime = +li.dataset.t;
+  video.play().catch(() => {});
+});
+
+// Controles
+let velocidade = 1;
+$('#b-play').addEventListener('click', () => {
+  if (video.paused) { video.play(); $('#b-play').textContent = 'Pausar'; }
+  else { video.pause(); $('#b-play').textContent = 'Continuar'; }
+});
+$('#b-reiniciar').addEventListener('click', () => { video.currentTime = 0; video.play(); $('#b-play').textContent = 'Pausar'; });
+document.querySelectorAll('[data-vel]').forEach((b) => b.addEventListener('click', () => {
+  velocidade = +b.dataset.vel;
+  video.playbackRate = velocidade;
+  document.querySelectorAll('[data-vel]').forEach((x) => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+}));
+$('#b-ant').addEventListener('click', () => atual > 0 && abrir(atual - 1));
+$('#b-prox').addEventListener('click', () => atual < TAREFAS.length - 1 && abrir(atual + 1));
+
+// Abre a tarefa do link (#checkin, #bebidas…) ou a primeira
+const inicial = TAREFAS.findIndex((t) => '#' + t.id === location.hash);
+abrir(inicial >= 0 ? inicial : 0);
+</script>
 </body>
 </html>
